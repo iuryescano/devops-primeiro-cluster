@@ -7,7 +7,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    api: app-ts
+    app: app-ts
   ports:
     - port: 80
       targetPort: 3000

@@ -4,13 +4,12 @@ WORKDIR /usr/src/app
 
 COPY package.json yarn.lock .yarnrc.yml ./
 COPY .yarn ./.yarn
-
+RUN corepack enable
 RUN yarn
 
 COPY . .
 
 RUN yarn run build
-RUN yarn workspaces focus --production && yarn cache clean
 
 FROM node:20.17.0-alpine3.20
 
@@ -22,6 +21,8 @@ COPY --from=build /usr/src/app/dist ./dist
 COPY --from=build /usr/src/app/node_modules ./node_modules
 COPY --from=build /usr/src/app/.yarn ./.yarn
 COPY --from=build /usr/src/app/.yarnrc.yml ./.yarnrc.yml
+
+RUN corepack enable && corepack prepare yarn@3.4.1 --activate && yarn --version
 
 EXPOSE 3000
 
